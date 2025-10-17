@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Carrinho — VolleyX</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <div class="logo">VOLLEY<span>X</span></div>
+      <nav class="main-nav">
+        <a href="index.html">Início</a>
+        <a href="index.html#novidades">Novidades</a>
+        <a href="contato.html">Contato</a>
+      </nav>
+    </div>
+    <div class="header-actions">
+      <button id="themeToggle" class="icon-btn" title="Alternar tema">🌙</button>
+      <button class="icon-btn" onclick="openCartModal()"><i class="fa fa-shopping-cart"></i> <span id="cartCountBadge">0</span></button>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:110px">
+    <h2>Seu Carrinho</h2>
+
+    <div id="cart" style="margin-top:16px;"></div>
+
+    <div id="cart-total" style="margin-top:18px;"></div>
+
+    <div style="margin-top:18px">
+      <button class="btn primary" onclick="openPaymentModal()">Finalizar Compra</button>
+      <button class="btn ghost" onclick="() => { localStorage.removeItem('volleyx_cart_v1'); location.reload(); }">Esvaziar</button>
+    </div>
+  </main>
+  <div id="cartModal" class="modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>🛒 Seu Carrinho</h3>
+        <button class="close" onclick="closeCartModal()"><i class="fa fa-xmark"></i></button>
+      </div>
+      <ul id="cartItems" class="cart-items"></ul>
+      <div class="modal-footer">
+        <div class="total" id="cartTotal">Total: R$ 0,00</div>
+        <div class="modal-actions">
+          <button class="btn ghost" onclick="closeCartModal()">Continuar comprando</button>
+          <button class="btn primary" onclick="openPaymentModal()">Finalizar compra</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="paymentModal" class="modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>💳 Formas de Pagamento</h3>
+        <button class="close" onclick="closePaymentModal()"><i class="fa fa-xmark"></i></button>
+      </div>
+
+      <div class="payment-options">
+        <label class="pay-option"><input type="radio" name="payMethod" value="card" checked> <img src="Visa.png" alt="Visa"> Cartão de Crédito</label>
+        <label class="pay-option"><input type="radio" name="payMethod" value="pix"> <img src="Pix.png" alt="Pix"> Pix</label>
+        <label class="pay-option"><input type="radio" name="payMethod" value="boleto"> <img src="Boleto.png" alt="Boleto"> Boleto</label>
+      </div>
+
+      <div class="modal-footer">
+        <div class="modal-actions">
+          <button class="btn ghost" onclick="closePaymentModal()">Voltar</button>
+          <button class="btn primary" onclick="confirmPayment()">Confirmar pagamento</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="successToast" class="toast"></div>
+</body>
+</html>

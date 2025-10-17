@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contato — VolleyX</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <div class="logo">VOLLEY<span>X</span></div>
+      <nav class="main-nav">
+        <a href="index.html">Início</a>
+        <a href="index.html#novidades">Novidades</a>
+        <a href="contato.html">Contato</a>
+      </nav>
+    </div>
+    <div class="header-actions">
+      <button id="themeToggle" class="icon-btn" title="Alternar tema">🌙</button>
+      <button class="icon-btn" onclick="openCartModal()"><i class="fa fa-shopping-cart"></i> <span id="cartCountBadge">0</span></button>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:110px">
+    <h2>Fale com a VolleyX</h2>
+
+    <div style="display:grid;grid-template-columns:1fr 360px;gap:28px;margin-top:18px">
+      <form id="contactForm">
+        <label>Nome</label>
+        <input type="text" id="nome" required />
+        <label>Email</label>
+        <input type="email" id="email" required />
+        <label>Mensagem</label>
+        <textarea id="mensagem" rows="6" required></textarea>
+        <div style="margin-top:14px">
+          <button class="btn primary" type="submit">Enviar mensagem</button>
+        </div>
+      </form>
+
+      <aside style="background:var(--card);padding:18px;border-radius:10px">
+        <h4>Contato Rápido</h4>
+        <p><i class="fa fa-envelope"></i> contato@volleyx.com</p>
+        <p><i class="fa fa-phone"></i> +55 (11) 99999-9999</p>
+        <p><i class="fa fa-location-dot"></i> São Paulo, BR</p>
+        <div style="margin-top:12px">
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="left">
+        <div class="logo small">VOLLEY<span>X</span></div>
+        <p>© 2025 VolleyX</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="successToast" class="toast"></div>
+</body>
+</html>

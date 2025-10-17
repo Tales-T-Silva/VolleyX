@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VolleyX — Loja de Vôlei</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <div class="logo">VOLLEY<span>X</span></div>
+      <nav class="main-nav">
+        <a href="#mais-vendidos">Mais Vendidos</a>
+        <a href="#novidades">Novidades</a>
+        <a href="contato.html">Contato</a>
+      </nav>
+    </div>
+
+    <div class="header-actions">
+      <div class="search">
+        <input id="searchInput" placeholder="Buscar produto..." />
+        <button id="searchBtn" aria-label="Buscar"><i class="fa fa-magnifying-glass"></i></button>
+      </div>
+
+      <button id="themeToggle" class="icon-btn" title="Alternar tema">🌙</button>
+      <button id="cartBtn" class="icon-btn" aria-label="Carrinho" onclick="openCartModal()">
+        <i class="fa fa-shopping-cart"></i>
+        <span id="cartCountBadge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>Domine a quadra — <span>VolleyX</span></h1>
+        <p>Equipamentos profissionais e estilo premium. Selecionados para quem joga com atitude.</p>
+        <div class="hero-cta">
+          <a href="#mais-vendidos" class="btn primary">Ver Mais Vendidos</a>
+          <a href="#promocoes" class="btn ghost">Ver Promoções</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="Quadra.jpg" alt="Quadra de vôlei">
+      </div>
+    </section>
+
+    <section id="mais-vendidos" class="cards-section">
+      <div class="section-head">
+        <h2>🔥 Mais Vendidos</h2>
+        <a href="#novidades" class="show-all">Ver novidades →</a>
+      </div>
+      <section class="cards" id="maisVendidosList">
+        <article class="card">
+          <img src="Bola.jpg" alt="Bola Oficial Mikasa">
+          <h3>Bola Oficial Mikasa</h3>
+          <div class="meta">
+            <div class="price">R$ 299,90</div>
+            <div class="rating">★★★★★</div>
+          </div>
+          <button class="btn primary" onclick="addToCart('Bola Oficial Mikasa', 299.90)">Adicionar ao Carrinho</button>
+        </article>
+
+        <article class="card">
+          <img src="Rede.webp" alt="Rede Profissional">
+          <h3>Rede Profissional</h3>
+          <div class="meta">
+            <div class="price">R$ 499,90</div>
+            <div class="rating">★★★★★</div>
+          </div>
+          <button class="btn primary" onclick="addToCart('Rede Profissional', 499.90)">Adicionar ao Carrinho</button>
+        </article>
+
+        <article class="card">
+          <img src="Joelheira.jpg" alt="Joelheira Esportiva">
+          <h3>Joelheira Esportiva</h3>
+          <div class="meta">
+            <div class="price">R$ 89,90</div>
+            <div class="rating">★★★★☆</div>
+          </div>
+          <button class="btn primary" onclick="addToCart('Joelheira Esportiva', 89.90)">Adicionar ao Carrinho</button>
+        </article>
+      </section>
+    </section>
+
+    <section id="novidades" class="cards-section">
+      <div class="section-head">
+        <h2>🆕 Novidades</h2>
+        <a href="#promocoes" class="show-all">Ver promoções →</a>
+      </div>
+
+      <section class="cards">
+        <article class="card">
+          <img src="Camisa VolleyX.png" alt="Camisa Oficial VolleyX">
+          <h3>Camisa Oficial VolleyX</h3>
+          <div class="meta">
+            <div class="price">R$ 129,90</div>
+            <div class="rating">★★★★★</div>
+          </div>
+          <button class="btn primary" onclick="addToCart('Camisa Oficial VolleyX', 129.90)">Adicionar ao Carrinho</button>
+        </article>
+
+        <article class="card">
+          <img src="Tenis.png" alt="Tênis Giannis Immortality 4">
+          <h3>Tênis Giannis Immortality 4 - Vermelho</h3>
+          <div class="meta">
+            <div class="price">R$ 399,90</div>
+            <div class="rating">★★★★☆</div>
+          </div>
+          <button class="btn primary" onclick="addToCart('Tênis Giannis Immortality 4 - Vermelho', 399.90)">Adicionar ao Carrinho</button>
+        </article>
+
+        <article class="card">
+          <img src="Óculos.png" alt="Óculos De Sol">
+          <h3>Óculos De Sol</h3>
+          <div class="meta">
+            <div class="price">R$ 59,90</div>
+            <div class="rating">★★★★★</div>
+          </div>
+          <button class="btn primary" onclick="addToCart('Óculos De Sol', 59.90)">Adicionar ao Carrinho</button>
+        </article>
+      </section>
+    </section>
+
+    <section id="promocoes" class="cards-section">
+      <div class="section-head">
+        <h2>💥 Promoções</h2>
+        <div id="promoTimer" class="promo-timer">Oferta termina em <strong id="timer">00:00:00</strong></div>
+      </div>
+
+      <section class="cards">
+        <article class="card sale">
+          <div class="badge">-25%</div>
+          <img src="Camisa Limitada.jpg">
+          <h3>Camisa Edição Limitada</h3>
+          <div class="meta">
+            <div><span class="old">R$ 159,90</span> <span class="price">R$ 119,90</span></div>
+            <div class="rating">★★★★★</div>
+          </div>
+          <button class="btn primary" onclick="addToCart('Camisa Edição Limitada', 119.90)">Adicionar ao Carrinho</button>
+        </article>
+
+        <article class="card sale">
+          <div class="badge">-20%</div>
+          <img src="Bola de Treino.jpg" alt="Bola Treino">
+          <h3>Bola De Vôlei De Praia</h3>
+          <div class="meta">
+            <div><span class="old">R$ 249,90</span> <span class="price">R$ 199,90</span></div>
+            <div class="rating">★★★★☆</div>
+          </div>
+          <button class="btn primary" onclick="addToCart('Bola De Vôlei De Praia', 199.90)">Adicionar ao Carrinho</button>
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="left">
+        <div class="logo small">VOLLEY<span>X</span></div>
+        <p>© 2025 VolleyX — Todos os direitos reservados.</p>
+      </div>
+      <div class="right">
+        <div class="payments">
+          <img src="Visa.png" alt="Visa" title="Visa">
+          <img src="Mastercard.png" alt="Mastercard" title="Mastercard">
+          <img src="Pix.png" alt="Pix" title="Pix">
+          <img src="Boleto.png" alt="Boleto" title="Boleto">
+          <img src="Nubank.png" alt="Visa" title="Nubank">
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="cartModal" class="modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>🛒 Seu Carrinho</h3>
+        <button class="close" onclick="closeCartModal()"><i class="fa fa-xmark"></i></button>
+      </div>
+      <ul id="cartItems" class="cart-items"></ul>
+      <div class="modal-footer">
+        <div class="total" id="cartTotal">Total: R$ 0,00</div>
+        <div class="modal-actions">
+          <button class="btn ghost" onclick="closeCartModal()">Continuar comprando</button>
+          <button class="btn primary" onclick="openPaymentModal()">Finalizar compra</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="paymentModal" class="modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>💳 Formas de Pagamento</h3>
+        <button class="close" onclick="closePaymentModal()"><i class="fa fa-xmark"></i></button>
+      </div>
+
+      <div class="payment-options">
+        <label class="pay-option">
+          <input type="radio" name="payMethod" value="card" checked>
+          <img src="Visa.png" alt="Visa"> Cartão de Crédito
+        </label>
+
+        <label class="pay-option">
+          <input type="radio" name="payMethod" value="card">
+          <img src="Nubank.png" alt="Nubank"> Cartão de Débito
+        </label>
+
+        <label class="pay-option">
+          <input type="radio" name="payMethod" value="pix">
+          <img src="Pix.png" alt="Pix"> Pix
+        </label>
+
+        <label class="pay-option">
+          <input type="radio" name="payMethod" value="boleto">
+          <img src="Boleto.png" alt="Boleto"> Boleto Bancário
+        </label>
+      </div>
+
+      <div class="modal-footer">
+        <div class="modal-actions">
+          <button class="btn ghost" onclick="closePaymentModal()">Voltar</button>
+          <button class="btn primary" onclick="confirmPayment()">Confirmar pagamento</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="successToast" class="toast">✅ Compra realizada com sucesso!</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
